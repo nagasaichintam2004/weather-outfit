@@ -1,0 +1,88 @@
+body{
+    background:linear-gradient(to top right ,rgb(59, 59, 170),rgb(43, 179, 224),rgb(124, 206, 124));
+    background-repeat:no-repeat;
+    height:650px;
+    width:500px;
+}
+img{
+   height:400px;
+   width:400px;
+   border-radius:30px;
+}
+button:hover{
+    background-color:rgba(250, 248, 248, 0.3);
+    color:white;
+}
+.wrapper{
+    width:1300px;
+    height:600px;
+    display:flex;
+    gap:20px;
+}
+.first{
+    width:500px;
+    height:500px;
+    padding-top:50px;
+    padding-left:20px;
+}
+.photo1{
+    padding-top:50px;
+    padding-left:20px;
+     width:400px;
+    height:500px;
+    margin-left:250px;
+}
+.second{
+    width:500px;
+    height:350px;
+    margin-top:60px;
+    margin-left:80px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.3);
+    box-shadow:7px 8px 10px rgb(22, 20, 20);
+}
+h1{
+    text-align:center;
+    padding-top:50px;
+    color:white;
+}
+input,select{
+   margin-top:20px;
+   margin-left:90px;
+   height:30px;
+   width:300px;
+   border-radius:20px;
+   border:none;
+}
+button{
+    width:120px;
+    height:30px;
+    margin-top:40px;
+    margin-left:180px;
+    border-radius:20px;
+    border:none;
+}
+select{
+    width:300px;
+}
+.second{
+  transform: translateX(-100%);               /* Start off screen to the left */
+  animation: slideFromLeft 1s ease-out forwards;   
+}
+@keyframes slideFromLeft {
+  to {
+    transform: translateX(0);                 /* End at original position */
+  }
+}
+@keyframes slideRightToLeft {
+  to {
+    transform: translateX(0);
+  }
+}
+
+img{
+  transform: translateX(100%);        /* Start off-screen right */
+  animation: slideRightToLeft 1s ease-out forwards;
+  color: white;
+}
+

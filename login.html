@@ -1,0 +1,46 @@
+<!Doctype html>
+<html lang="en">
+    <head>
+        <title>login</title>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="styles2.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    </head>
+    <body> 
+        <div class="wrapper">
+          <div class="first">
+            <div class="second">
+            <h1 class="third"><u>About you</u></h1>
+            <form id="loginForm" class="new" method="get">
+                <input  name="name" type="text" id="name" placeholder="Full Name" required><br>
+
+            <select id="location" name="location" placeholder="Location" required>
+                <option value="lacation">Location</option>
+                <option value="location">india(delhi)</option>
+            </select>
+
+                <button type="submit">SUBMIT</button>
+            </form>
+            </div>
+          </div>
+        <div class="photo1">
+            <img src="weather-removebg-preview.png">
+        </div> 
+    </div> 
+     <script>
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // prevent page reload
+
+      const name = document.getElementById("name").value;
+      const location = document.getElementById("location").value;
+
+      // Save data in localStorage
+      localStorage.setItem("userName", name);
+      localStorage.setItem("userLocation", location);
+
+      // Redirect to weather.html
+      window.location.href = "weather.html";
+    });
+  </script>     
+    </body>
+</hmtl>

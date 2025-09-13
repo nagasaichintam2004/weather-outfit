@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather in Delhi</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+  </style>
+  <link rel="stylesheet" href="styles3.css">
+</head>
+<body>
+  <h1>Weather in Delhi</h1>
+  <div id="weatherInfo">Loading weather...</div>
+  <script>
+    const apiKey = 'b6756ebbea9ed61991865efc8e78b4ba'; // Your working API key
+    const city = 'Delhi';
+    const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+    fetch(apiUrl)
+      .then(response => {
+        if (!response.ok) throw new Error('Failed to fetch weather');
+        return response.json();
+      })
+      .then(data => {
+        const temp = data.main.temp;
+        const description = data.weather[0].description;
+        const weatherDiv = document.getElementById('weatherInfo');
+
+        weatherDiv.innerHTML = `
+          <p>Temperature: ${temp} °C</p>
+          <p>Condition: ${description}</p>
+        `;
+
+        // Suggest clothing based on temperature
+        if (temp > 30) {
+          weatherDiv.innerHTML += '<p>Suggestion:<U> Wear light clothes and stay hydrated.</u></p>';
+        } else if (temp > 20) {
+          weatherDiv.innerHTML += '<p>Suggestion: <U>Wear comfortable clothes.</U></p>';
+        } else {
+          weatherDiv.innerHTML += '<p>Suggestion:<U> Wear warm clothes.</U></p>';
+        }
+      })
+      .catch(err => {
+        document.getElementById('weatherInfo').innerText = 'Error fetching weather data.';
+        console.error(err);
+      });
+  </script>
+</body>
+</html>

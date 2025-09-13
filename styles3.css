@@ -1,0 +1,27 @@
+
+body {
+  background: linear-gradient(to top right, rgb(59, 59, 170), rgb(43, 179, 224), rgb(124, 206, 124));
+  background-repeat: no-repeat;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;  /* center horizontally */
+  align-items: center;      /* center vertically */
+  font-family: Arial, sans-serif;
+  color:white;
+}
+
+/* This container wraps the content and stacks items vertically */
+.container {
+  display: flex;
+  flex-direction: column;   /* ⬅️ This makes items stack vertically */
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 30px;
+  max-width: 500px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
